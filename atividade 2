@@ -1,3 +1,5 @@
+ATIVIDADE NIVEL 1
+
 import datetime
 
 def calcular_idade():
@@ -12,3 +14,489 @@ def calcular_idade():
 
 if __name__ == "__main__":
     calcular_idade()
+
+----------------------------
+
+
+def diferenca_idade():
+    nome1 = input("Nome da primeira pessoa: ")
+    idade1 = int(input(f"Idade de {nome1}: "))
+    
+    nome2 = input("Nome da segunda pessoa: ")
+    idade2 = int(input(f"Idade de {nome2}: "))
+    
+    diferenca = abs(idade1 - idade2)
+    print(f"A diferença de idade entre {nome1} e {nome2} é de {diferenca} anos.")
+
+if __name__ == "__main__":
+    diferenca_idade()
+
+-------------------------------
+
+
+def area_quadrado():
+    lado = float(input("Digite o valor do lado do quadrado: "))
+    area = lado * lado
+    print(f"A área do quadrado é: {area:.2f}")
+
+if __name__ == "__main__":
+    area_quadrado()
+
+-------------------------------
+
+
+def area_retangulo():
+    base = float(input("Digite a base do retângulo: "))
+    altura = float(input("Digite a altura do retângulo: "))
+    area = base * altura
+    print(f"A área do retângulo é: {area:.2f}")
+
+if __name__ == "__main__":
+    area_retangulo()
+
+-------------------------------
+
+ATIVIDADE NIVEL 2
+
+def gerar_tabuada():
+    numero = int(input("Digite um número para ver sua tabuada: "))
+    print(f"\n--- Tabuada de {numero} ---")
+    for i in range(1, 11):
+        print(f"{numero} x {i} = {numero * i}")
+
+if __name__ == "__main__":
+    gerar_tabuada()
+
+---------------------------------
+
+def calcular_imc():
+    peso = float(input("Digite seu peso (kg): "))
+    altura = float(input("Digite sua altura (m): "))
+    
+    imc = peso / (altura ** 2)
+    print(f"\nSeu IMC é: {imc:.2f}")
+    
+    if imc < 18.5:
+        print("Classificação: Abaixo do peso")
+    elif 18.5 <= imc < 25:
+        print("Classificação: Peso normal")
+    elif 25 <= imc < 30:
+        print("Classificação: Sobrepeso")
+    elif 30 <= imc < 35:
+        print("Classificação: Obesidade Grau I")
+    elif 35 <= imc < 40:
+        print("Classificação: Obesidade Grau II")
+    else:
+        print("Classificação: Obesidade Mórbida")
+
+if __name__ == "__main__":
+    calcular_imc()
+
+----------------------------
+
+def filtro_par_impar():
+    print("Escolha o tipo de filtro:")
+    print("1 - Apenas Pares")
+    print("2 - Apenas Ímpares")
+    opcao = input("Opção: ")
+    
+    inicio = int(input("Digite o início do intervalo: "))
+    fim = int(input("Digite o fim do intervalo: "))
+    
+    # Garante que o início seja o maior número para fazer a contagem decrescente
+    if inicio < fim:
+        inicio, fim = fim, inicio
+        
+    print("\nResultados em ordem decrescente:")
+    for num in range(inicio, fim - 1, -1):
+        if opcao == "1" and num % 2 == 0:
+            print(num, end=" ")
+        elif opcao == "2" and num % 2 != 0:
+            print(num, end=" ")
+    print()
+
+if __name__ == "__main__":
+    filtro_par_impar()
+
+---------------------------------
+
+def loop_validacao():
+    pivo = int(input("Defina o valor do pivô numérico: "))
+    
+    while True:
+        entrada = int(input(f"Digite um número (deve ser maior que {pivo} e múltiplo dele para parar): "))
+        
+        if entrada < pivo:
+            print("Entrada ignorada (menor que o pivô).")
+            continue
+            
+        # Condição de parada: resto da divisão da entrada pelo pivô deve ser 0
+        # O enunciado diz "controlada pelo operador módulo (resto != 0)", ou seja, continua enquanto for diferente de 0.
+        if entrada % pivo == 0:
+            print(f"Parabéns! {entrada} é múltiplo de {pivo}. Encerrando loop.")
+            break
+        else:
+            print(f"{entrada} não é múltiplo de {pivo}. Tente novamente.")
+
+if __name__ == "__main__":
+    loop_validacao()
+
+-----------------------------------
+
+ATIVIDADE NIVEL 3
+
+def sistema_bancario():
+    saldo = 1000.0
+    limite_cheque_especial = 500.0
+    taxa_uso = 0.20
+    
+    while True:
+        print(f"\n--- BANCO DIGITAL ---")
+        print(f"Saldo Real: R${saldo:.2f}")
+        print(f"Limite Cheque Especial Disponível: R${limite_cheque_especial:.2f}")
+        print("1 - Sacar")
+        print("2 - Depositar")
+        print("3 - Sair")
+        
+        opcao = input("Escolha uma opção: ")
+        
+        if opcao == "1":
+            valor = float(input("Valor do saque: R$"))
+            if valor <= saldo:
+                saldo -= valor
+                print("Saque realizado com sucesso do saldo real!")
+            elif valor <= (saldo + limite_cheque_especial):
+                necessario = valor - saldo
+                saldo = 0
+                limite_cheque_especial -= necessario
+                # Aplica a taxa de 20% sobre o valor utilizado do limite
+                tarifa = necessario * taxa_uso
+                limite_cheque_especial -= tarifa
+                print(f"Saque utilizando Cheque Especial! Uma taxa de R${tarifa:.2f} (20%) foi aplicada.")
+            else:
+                print("Saldo e limite insuficientes!")
+                
+        elif opcao == "2":
+            valor = float(input("Valor do depósito: R$"))
+            # Primeiro recompõe o limite do cheque especial se tiver sido usado
+            if limite_cheque_especial < 500.0:
+                faltando_limite = 500.0 - limite_cheque_especial
+                if valor <= faltando_limite:
+                    limite_cheque_especial += valor
+                    valor = 0
+                else:
+                    limite_cheque_especial = 500.0
+                    valor -= faltando_limite
+            saldo += valor
+            print("Depósito realizado com sucesso!")
+            
+        elif opcao == "3":
+            print("Saindo do sistema bancário...")
+            break
+        else:
+            print("Opção inválida!")
+
+if __name__ == "__main__":
+    sistema_bancario()
+
+---------------------------------------
+
+def simulador_marchas():
+    velocidade = 0
+    marcha = 0  # 0 = Neutro
+    
+    # Limites de velocidade por marcha (Exemplo lógico estrito de faixas)
+    limites = {
+        0: (0, 0),      # Neutro: 0 km/h
+        1: (0, 20),     # 1ª Marcha: 0 a 20 km/h
+        2: (21, 40),    # 2ª Marcha: 21 a 40 km/h
+        3: (41, 60),    # 3ª Marcha: 41 a 60 km/h
+        4: (61, 80),    # 4ª Marcha: 61 a 80 km/h
+        5: (81, 100),   # 5ª Marcha: 81 a 100 km/h
+        6: (101, 120)   # 6ª Marcha: 101 a 120 km/h
+    }
+
+    while True:
+        print(f"\n--- PAINEL DO CARRO ---")
+        print(f"Velocidade Atual: {velocidade} km/h | Marcha: {marcha if marcha > 0 else 'N'}")
+        print("1 - Acelerar")
+        print("2 - Desacelerar")
+        print("3 - Subir Marcha")
+        print("4 - Reduzir Marcha")
+        print("5 - Sair")
+        
+        opcao = input("Comando: ")
+        
+        if opcao == "1":
+            if marcha == 0:
+                print("O carro está em Neutro (N). Engate a 1ª marcha para andar!")
+            else:
+                lim_min, lim_max = limites[marcha]
+                if velocidade < lim_max:
+                    velocidade += 5
+                    if velocidade > lim_max: velocidade = lim_max
+                else:
+                    print(f"Limite da {marcha}ª marcha atingido ({lim_max} km/h)! Suba a marcha.")
+                    
+        elif opcao == "2":
+            if velocidade > 0:
+                velocidade -= 5
+                if velocidade < 0: velocidade = 0
+                # Valida se a velocidade caiu abaixo do mínimo da marcha atual
+                lim_min, lim_max = limites[marcha]
+                if velocidade < lim_min and marcha > 1:
+                    print(f"Velocidade muito baixa para a {marcha}ª marcha! Reduza a marcha.")
+                    
+        elif opcao == "3":
+            if marcha < 6:
+                proxima = marcha + 1
+                lim_min, lim_max = limites[proxima]
+                if lim_min <= velocidade <= lim_max or (velocidade == 0 and proxima == 1):
+                    marcha += 1
+                else:
+                    print(f"Não é possível engatar a {proxima}ª marcha na velocidade de {velocidade} km/h!")
+            else:
+                print("Já está na última marcha (6ª)!")
+                
+        elif opcao == "4":
+            if marcha > 0:
+                anterior = marcha - 1
+                if anterior == 0 and velocidade == 0:
+                    marcha = 0
+                elif anterior > 0:
+                    lim_min, lim_max = limites[anterior]
+                    if velocidade <= lim_max:
+                        marcha -= 1
+                    else:
+                        print(f"Velocidade muito alta ({velocidade} km/h) para reduzir para a {anterior}ª marcha!")
+                else:
+                    print("Reduza a velocidade a 0 km/h para colocar em Neutro.")
+                    
+        elif opcao == "5":
+            print("Desligando o simulador de veículo...")
+            break
+        else:
+            print("Opção inválida.")
+
+if __name__ == "__main__":
+    simulador_marchas()
+
+------------------------------------
+
+def maquina_lavagem():
+    agua = 30.0
+    shampoo = 10.0
+    ciclos_concluidos = 0
+    
+    # Cada ciclo gasta 5L de água e 1.5L de shampoo
+    GASTO_AGUA = 5.0
+    GASTO_SHAMPOO = 1.5
+    
+    while True:
+        print("\n--- SISTEMA DE LAVAGEM INTEGRADO ---")
+        print(f"Reservatório de Água: {agua:.1f}L / 30.0L")
+        print(f"Reservatório de Shampoo: {shampoo:.1f}L / 10.0L")
+        print(f"Ciclos de Limpeza Executados hoje: {ciclos_concluidos}")
+        print("1 - Iniciar Ciclo de Limpeza Padrão")
+        print("2 - Reabastecer Insumos")
+        print("3 - Sair")
+        
+        opcao = input("Ação: ")
+        
+        if opcao == "1":
+            if agua >= GASTO_AGUA and shampoo >= GASTO_SHAMPOO:
+                agua -= GASTO_AGUA
+                shampoo -= GASTO_SHAMPOO
+                ciclos_concluidos += 1
+                print("Executando ciclo obrigatório de limpeza... Concluído com sucesso!")
+            else:
+                print("ERRO: Insumos insuficientes para um ciclo completo! Reabasteça.")
+                
+        elif opcao == "2":
+            agua = 30.0
+            shampoo = 10.0
+            print("Reservatórios reabastecidos para a capacidade máxima!")
+            
+        elif opcao == "3":
+            print("Encerrando painel operacional da máquina...")
+            break
+        else:
+            print("Opção inválida.")
+
+if __name__ == "__main__":
+    maquina_lavagem()
+
+-----------------------------------------
+
+def sistema_inventario():
+    # Estrutura: [Quantidade Atual, Estoque Mínimo]
+    inventario = {
+        "Teclado": [15, 5],
+        "Mouse": [3, 5],
+        "Monitor": [8, 2]
+    }
+    
+    while True:
+        print("\n--- GESTÃO DE ESTOQUE ---")
+        # Alertas automáticos baseados no limite crítico
+        for produto, dados in inventario.items():
+            qtd, est_min = dados
+            alerta = "⚠️ [ABAIXO DO MÍNIMO!]" if qtd < est_min else "✅ [OK]"
+            print(f"- {produto}: {qtd} un. (Mínimo exigido: {est_min}) {alerta}")
+            
+        print("\n1 - Dar Entrada (Adicionar)")
+        print("2 - Dar Saída (Vender/Retirar)")
+        print("3 - Sair")
+        
+        opcao = input("Selecione a operação: ")
+        
+        if opcao in ["1", "2"]:
+            prod_nome = input("Nome do produto exatamente como listado: ")
+            if prod_nome in inventario:
+                qtd_op = int(input("Quantidade de itens: "))
+                if opcao == "1":
+                    inventario[prod_nome][0] += qtd_op
+                    print("Entrada registrada com sucesso!")
+                else:
+                    if inventario[prod_nome][0] >= qtd_op:
+                        inventario[prod_nome][0] -= qtd_op
+                        print("Saída registrada!")
+                    else:
+                        print("Operação negada: Estoque físico insuficiente!")
+            else:
+                print("Produto não cadastrado!")
+                
+        elif opcao == "3":
+            print("Saindo do gerenciador de estoque...")
+            break
+        else:
+            print("Comando inválido.")
+
+if __name__ == "__main__":
+    sistema_inventario()
+
+----------------------------------
+
+ATIVIDADE NIVEL 4
+
+class IngressoBase:
+    def __init__(self, preco_base=30.0):
+        self.preco_base = preco_base
+        
+    def calcular_valor(self, quantidade_pessoas):
+        return self.preco_base * quantidade_pessoas
+
+class MeiaEntrada(IngressoBase):
+    def calcular_valor(self, quantidade_pessoas):
+        # Meia entrada cobra 50% por ingresso
+        return (self.preco_base * 0.5) * quantidade_pessoas
+
+class IngressoFamilia(IngressoBase):
+    def calcular_valor(self, quantidade_pessoas):
+        # Desconto Progressivo: Se forem mais de 3 pessoas, ganha 20% de desconto no total
+        valor_total = self.preco_base * quantidade_pessoas
+        if quantidade_pessoas >= 3:
+            valor_total *= 0.80
+            print("🔥 Desconto Combo Família de 20% Aplicado!")
+        return valor_total
+
+# Código de teste rápido
+if __name__ == "__main__":
+    inteira = IngressoBase()
+    meia = MeiaEntrada()
+    familia = IngressoFamilia()
+    
+    print(f"4 Ingressos Inteiros: R${inteira.calcular_valor(4):.2f}")
+    print(f"4 Ingressos Meia: R${meia.calcular_valor(4):.2f}")
+    print(f"4 Ingressos Família: R${familia.calcular_valor(4):.2f}")
+
+------------------------------
+
+class Usuario:
+    def __init__(self, nome, cargo):
+        self.nome = nome
+        self.cargo = cargo
+        
+    def exibir_perfil(self):
+        print(f"\nUsuário: {self.nome} | Cargo: {self.cargo}")
+
+class Gerente(Usuario):
+    def __init__(self, nome):
+        super().__init__(nome, "Gerente")
+        
+    def extrair_relatorio_geral(self):
+        return f"📊 [ADMIN PERMISSION] Relatório Estratégico extraído por {self.nome}."
+
+class Vendedor(Usuario):
+    def __init__(self, nome):
+        super().__init__(nome, "Vendedor")
+        
+    def registrar_venda(self, valor):
+        return f"💰 Venda de R${valor:.2f} processada com sucesso por {self.nome}."
+
+class Atendente(Usuario):
+    def __init__(self, nome):
+        super().__init__(nome, "Atendente")
+        
+    def fechar_caixa_balcao(self):
+        return f"🗄️ Caixa do balcão conferido e fechado por {self.nome}."
+
+# Código de teste rápido
+if __name__ == "__main__":
+    g = Gerente("Alice")
+    v = Vendedor("Bruno")
+    a = Atendente("Carlos")
+    
+    g.exibir_perfil()
+    print(g.extrair_relatorio_geral())
+    
+    v.exibir_perfil()
+    print(v.registrar_venda(150.75))
+    
+    a.exibir_perfil()
+    print(a.fechar_caixa_balcao())
+
+-----------------------------
+
+from abc import ABC, abstractmethod
+
+class RelogioAbstrato(ABC):
+    def __init__(self, hora, minuto):
+        self.hora = hora
+        self.minuto = minuto
+        
+    @abstractmethod
+    def formatar_hora(self):
+        pass
+
+class RelogioBrasileiro(RelogioAbstrato):
+    def formatar_hora(self):
+        # Formato 24h padrão brasileiro
+        return f"São Paulo (BR): {self.hora:02d}:{self.minuto:02d}h"
+
+class RelogioAmericano(RelogioAbstrato):
+    def formatar_hora(self):
+        # Formato 12h (AM/PM) americano
+        periodo = "AM"
+        nova_hora = self.hora
+        if self.hora >= 12:
+            periodo = "PM"
+            if self.hora > 12:
+                nova_hora = self.hora - 12
+        elif self.hora == 0:
+            nova_hora = 12
+            
+        return f"New York (US): {nova_hora:02d}:{self.minuto:02d} {periodo}"
+
+# Código de teste rápido
+if __name__ == "__main__":
+    # Testando com 15h30min (Horário de Brasília)
+    h_br = RelogioBrasileiro(15, 30)
+    
+    # Supondo uma conversão direta (NY fica a -1 hora em relação a Brasília no horário padrão)
+    h_us = RelogioAmericano(15 - 1, 30)
+    
+    print(h_br.formatar_hora())
+    print(h_us.formatar_hora())
+
+--------------------------------------
